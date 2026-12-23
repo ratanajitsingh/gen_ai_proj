@@ -30,6 +30,10 @@ The system is split into three layers by timescale. They are joined offline thro
 | `boredom.png` | Python (output) | Plot of novelty and the resulting engagement curve |
 | `GAN_layer.ipynb` | GAN | Colab notebook for the engagement-steered StyleGAN latent walk and HAP export |
 | `TouchDesigner/` | TouchDesigner | Project file (`.toe`) and assets for the fast, audio-reactive layer |
+| `Demo & evaluation videos/` | Output | Recordings of the system used as demos and in the user evaluation |
+| ↳ `constant_cells_demoEVAL.mp4` | Evaluation (clip 1) | Control condition: engagement held constant (= 0.5), with the histology-cell GAN (BreCaHAD) as a low-opacity overlay |
+| ↳ `maps_demo_EVAL.mp4` | Evaluation (clip 2) / demo | Full system synchronised with the engagement curve, using the Mapdreamer GAN |
+| ↳ `faces_demo_eval.mp4` | Demo | Full system synchronised with the engagement curve, using the FFHQ faces GAN |
  
 ## Requirements
  
