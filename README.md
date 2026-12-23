@@ -16,7 +16,20 @@ The system is split into three layers by timescale. They are joined offline thro
 | **Python** (slow) | Extracts audio features and models engagement from novelty per bar, interpolated per frame | `frames.csv`, `bars.csv`, `engagement.csv` |
 | **GAN** (slow) | Renders a StyleGAN latent walk steered by engagement and audio (Google Colab, T4 GPU) | `gan.mov` (HAP), `colour.csv` |
 | **TouchDesigner** (fast) | Plays the track, engagement curve and GAN video in sync, adding audio-reactive effects scaled by engagement | real-time visuals / recordings |
- 
+
+## Repository structure
+
+| File / folder | Layer | Description |
+|---|---|---|
+| `features.py` | Python | Audio feature extraction (band energies, kicks, chroma, bar summaries) |
+| `boredom.py` | Python | Novelty-based boredom model; turns bar features into an engagement curve |
+| `frames.csv` | Python (output) | Audio features per video frame (30 fps) |
+| `bars.csv` | Python (output) | Feature summary per bar |
+| `engagement.csv` | Python (output) | Engagement per frame (`frame, time, engagement`), the master parameter |
+| `features.png` | Python (output) | Plot of the extracted features for the test track |
+| `boredom.png` | Python (output) | Plot of novelty and the resulting engagement curve |
+| `GAN_layer.ipynb` | GAN | Colab notebook for the engagement-steered StyleGAN latent walk and HAP export |
+| `TouchDesigner/` | TouchDesigner | Project file (`.toe`) and assets for the fast, audio-reactive layer |
 
 ## How to run
  
